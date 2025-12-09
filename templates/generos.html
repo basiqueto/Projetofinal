@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+
+<div class="forms">
+    <form action="{{url_for('generos')}}" method="POST">
+        <div class="genero">
+            <label for="input_genero"> Gênero: </label><br>
+            <input id="input_genero" type="text" placeholder="Ex.: Ação" name="genero" required><br><br>
+        </div>
+
+        <div class="botao2">
+            <button type="submit">Salvar</button>
+        </div>
+    </form>
+</div>
+
+{% endblock conteudo %}

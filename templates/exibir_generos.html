@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+<div class="genero_pai">
+<div class="add">
+    <p>Adicionar um gênero</p>
+    <a href="http://127.0.0.1:5003/generos"> <img src="https://cdn-icons-png.flaticon.com/128/15861/15861077.png"></a>
+</div>
+
+<div class="tabela">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Gêneros</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for genero in generos %}
+        <tr>
+            <td>
+                {{genero.id}}
+            </td>
+            <td>
+                {{genero.nome}}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</div>
+
+{% endblock conteudo %}

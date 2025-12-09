@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+
+<div class="filminho">
+    <h2>Adicionar um novo filme</h2>
+
+    <form action="{{url_for('filmes')}}" method="post">
+        <label for="input_titulo"> Título do filme:</label><br>
+        <input id="input_titulo" type="text" placeholder="" name="titulo" required><br><br>
+
+        <label for="input_lancamento"> Ano de lançamento: </label><br>
+        <input id="input_lancamento" type="date" placeholder="2025-11-18" name="ano_lancamento" required><br><br>
+
+        <label for="input_duracao"> Tempo de duração: </label><br>
+        <input id="input_duracao" type="number" placeholder="" name="duracao" required><br><br>
+
+        <label for="input_sinopse"> Sinopse: </label><br>
+        <input id="input_sinopse" type="text" placeholder="" name="sinopse" required><br><br>
+
+        <label for="input_trailer"> Url do Trailer: </label><br>
+        <input id="input_trailer" type="text" placeholder="" name="trailer" required><br><br>
+
+        <label for="input_poster"> Url do Poster: </label><br>
+        <input id="input_poster" type="text" placeholder="" name="poster" required><br><br>
+
+        <label for="input_idioma"> Idioma: </label><br>
+        <input id="input_idioma" type="text" placeholder="" name="idioma" required><br><br>
+
+        <label for="input_diretor"> Diretor: </label><br>
+        <select name="diretor" id="input_diretor">
+            {% for diretor in diretores %}
+
+            <option value="{{diretor.id}}">{{diretor.nome}}</option>
+
+            {% endfor %}
+        </select><br><br>
+
+        <label for="input_genero"> Gênero: </label><br>
+        <select name="genero" id="input_genero">
+            {% for genero in generos %}
+
+            <option value="{{genero.id}}"> {{genero.nome}} </option>
+
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+</div>
+
+
+
+{% endblock conteudo %}

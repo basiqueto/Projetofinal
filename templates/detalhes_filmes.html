@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+<div class="avo_detalhes">
+    <div class="pai1_detalhes">
+        <div class="card-filme">
+            <img src="{{ filme.poster }}">
+        </div>
+
+        <div class="titulo">
+            <h4>Título</h4>
+            {{filme.titulo}}
+        </div>
+
+        <div class="sinopse">
+            <h4>Sinopse</h4>
+            {{filme.sinopse}}
+        </div>
+
+
+    </div>
+
+    <div class="pai2_detalhes">
+
+        <div class="curtida">
+            <a href="{{url_for('curtir', id = filme.id)}}"><img src="https://cdn-icons-png.flaticon.com/128/1077/1077035.png" width="35px" height="35px"></a>
+        </div>
+        <div class="ano_lancamento">
+            <h4>Ano de lançamento</h4>
+            {{filme.ano_lancamento}}
+        </div>
+
+        <div class="idioma">
+            <h4>Idioma</h4>
+            {{filme.idioma}}
+        </div>
+
+        <div class="duracao">
+            <h4>Duração</h4>
+            {{filme.duracao}} Min
+        </div>
+
+        <div class="trailer">
+            <h4>Trailer</h4>
+            <iframe src="{{filme.trailer}}"></iframe>
+        </div>
+
+
+    </div>
+</div>
+{% endblock conteudo %}

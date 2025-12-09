@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+
+<div class="add">
+    Adicionar um filme
+    <img>
+</div>
+
+{% for filme in filmes %}
+<div>
+    Título: {{filme.titulo}}
+</div>
+{% endfor %}
+
+
+{% endblock conteudo %}

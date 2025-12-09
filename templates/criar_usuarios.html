@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+
+<h2 class="usuario">Criar Usuário:</h2>
+
+<form class="form_usu" action="{{url_for('criar_usuarios')}}" method="post">
+    <label>
+        Nome:
+        <input type="text" name="nome">
+    </label><br>
+
+    <label>
+        Email:
+        <input type="text" name="email">
+    </label><br>
+
+    <label>
+        Senha:
+        <input type="password" id="pass" name="senha" >
+    </label><br>
+
+    <button class="botaozão" type="submit">
+        Criar usuário
+    </button>
+</form>
+
+
+{% endblock conteudo %}

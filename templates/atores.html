@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+
+
+
+<div class="forms2">
+    <h3>Adicionar ator</h3>
+    <form action="{{url_for('atores')}}" method="POST">
+        <label for="input_nome"> Nome do ator: </label><br>
+        <input id="input_nome" type="text" placeholder="" name="nome" required><br><br>
+
+        <label for="input_historico"> Histórico: </label><br>
+        <textarea id="input_historico"  cols="30" rows="10" placeholder="" name="historico" required></textarea><br><br>
+
+        <button type="submit">Adicionar</button>
+    </form><br>
+
+
+    <table>
+        <thead>
+            <tr>
+               <th>ID</th>
+               <th>Atores</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for ator in atores %}
+                <tr>
+                    <td>
+                        {{ator.id}}
+                    </td>
+                    <td>
+                        {{ator.nome}}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
+
+

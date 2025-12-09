@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+
+<div class="conteiner">
+    <h2 class="titulo">Login</h2>
+
+    <form action="{{url_for('login')}}" method="post">
+        <label>
+            Email:
+            <input type="text" name="email">
+        </label>
+
+        <label>
+            senha:
+            <input type="password" id="pass" name="senha" >
+        </label>
+
+        <button type="submit">
+            Login
+        </button>
+    </form>
+</div>
+
+{% endblock conteudo %}

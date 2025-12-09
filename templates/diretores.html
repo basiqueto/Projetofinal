@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+
+<div class="dire">
+
+    <h2>Diretores</h2><br>
+
+    <form action="{{url_for('diretores')}}" method="POST">
+        <div class="nome_url">
+            <label>
+                Nome do diretor:
+                <input type="text" placeholder="" name="nome" required>
+            </label>
+        </div>
+
+        <div class="bio_his">
+            <label for="input_biografia"> Biografia: </label>
+            <textarea id="input_biografia"  cols="30" rows="10" placeholder="" name="biografia" required></textarea>
+            <label for="input_historico"> Histórico: </label>
+            <textarea id="input_historico"  cols="30" rows="10" placeholder="" name="historico" required></textarea>
+        </div><br><br>
+
+        <div class="botao">
+            <button type="submit">Adicionar</button>
+        </div>
+    </form><br>
+
+    <table>
+        <thead>
+            <tr>
+               <th>ID</th>
+               <th>Diretores</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for diretor in diretores %}
+                <tr>
+                    <td>
+                        {{diretor.id}}
+                    </td>
+                    <td>
+                        {{diretor.nome}}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

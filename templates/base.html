@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="PT-br">
+<head>
+    <meta charset="UTF-8">
+    <title>BASE</title>
+    <link rel="stylesheet" href="/static/base.css">
+
+    <script src="/static/js/script.js" defer></script>
+</head>
+<body>
+<div class="header">
+    <div class="hamburguer">
+        <div id="menu">
+            <div id="menu-bar">
+                <div id="bar1" class="bar"></div>
+                <div id="bar2" class="bar"></div>
+                <div id="bar3" class="bar"></div>
+            </div>
+            <nav class="nav" id="nav">
+                <ul>
+                    <li><a href="{{url_for('exibir_generos')}}">Gêneros</a></li>
+                    <li><a href="{{url_for('atores')}}">Atores</a></li>
+                    <li><a href="{{url_for('diretores')}}">Diretores</a></li>
+                    <li><a href="{{url_for('dubladores')}}">Dubladores</a></li>
+                    <li><a href="{{url_for('top_10')}}">Mais Curtidos ❤️　</a></li>
+                    <li><a href="{{url_for('criar_usuarios')}}">Usuários</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="menu-bg" id="menu-bg"></div>
+    </div>
+
+    <div class="logo">
+        <a> <img src="/static/logo.png"></a>
+    </div>
+
+    <div class="right">
+        <div class="lista">
+            <div><a href="http://127.0.0.1:5003/catalogo"> Ir para página inicial</a></div>
+            <div><a href=" {{url_for('logout')}}">{{current_user.nome}} - Logout</a></div>
+        </div>
+    </div>
+</div>
+
+{% for mensagem in get_flashed_messages() %}
+    <div class="">
+        {{mensagem}}
+    </div>
+{% endfor %}
+
+
+<div class="corpo">
+    {% block conteudo %}
+
+
+    {% endblock conteudo %}
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+
+<div class="dub">
+
+    <h2>Dubladores</h2><br>
+
+    <form action="{{url_for('dubladores')}}" method="POST">
+        <label for="input_nome"> Nome do dublador: </label><br>
+        <input id="input_nome" type="text" placeholder="" name="nome" required><br><br>
+
+        <label for="input_historico"> Histórico: </label><br>
+        <textarea id="input_historico"  cols="30" rows="10" placeholder="" name="historico" required></textarea><br><br>
+
+        <button type="submit">Adicionar</button>
+    </form><br>
+
+    <table>
+        <thead>
+            <tr>
+               <th>ID</th>
+               <th>Dubladores</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for dublador in dubladores %}
+                <tr>
+                    <td>
+                        {{dublador.id}}
+                    </td>
+                    <td>
+                        {{dublador.nome}}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock conteudo %}
+

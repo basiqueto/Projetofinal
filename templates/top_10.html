@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+{% for filme in filmes %}
+<div class="card-filme">
+    <div> <img src="{{filme.poster}}" width="150" height="95"><br><br>
+        <a href="{{ url_for('detalhes_filmes', id= filme.id )}}"><strong>{{filme.titulo}}</strong><br><br>
+         ❤️ <strong>{{filme.curtidas}}</strong></a>
+    </div>
+</div>
+{% endfor %}
+{% endblock conteudo %}

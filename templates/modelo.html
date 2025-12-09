@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+
+{% block conteudo %}
+
+{% for f_a, filme, ator in var_resultado_a%}
+titulo: {{filme.titulo}}<br>
+Ator: {{ator.nome}}<br>
+{% endfor %} <br>
+
+{% for filme in var_resultado %}
+<div>
+    Título: {{filme.titulo}} - {{filme.sinopse}}
+</div><br>
+{% endfor %}
+
+
+{% endblock conteudo %}
